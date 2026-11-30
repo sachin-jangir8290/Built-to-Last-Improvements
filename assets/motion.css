@@ -1,0 +1,44 @@
+/* Scroll animations (smooth premium). Everything here is added by assets/motion.js, so the page is fully visible without JavaScript. */
+:root{--mo-ease:cubic-bezier(.16,1,.3,1)}
+
+/* 1. Existing reveal blocks: longer, softer rise with a little scale; split sections slide in from the sides */
+.motion-ready .motion-reveal{transform:translate3d(0,42px,0) scale(.965);transition-duration:1s;transition-timing-function:var(--mo-ease)}
+.motion-ready .motion-reveal.is-visible{transform:none}
+.motion-ready .pg-split>.pg-reveal:nth-child(odd){transform:translate3d(-48px,26px,0) scale(.97)}
+.motion-ready .pg-split>.pg-reveal:nth-child(even){transform:translate3d(48px,26px,0) scale(.97)}
+.motion-ready .pg-split>.pg-reveal.is-visible{transform:none}
+.motion-ready .pg-faq>.pg-reveal:first-child{transform:translate3d(-40px,20px,0)}
+.motion-ready .pg-faq>.pg-reveal.is-visible{transform:none}
+
+/* 2. Headings: words rise out of a mask */
+.mo-w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}
+.mo-wi{display:inline-block;transform:translate3d(0,112%,0);transition:transform 1s var(--mo-ease);transition-delay:calc(var(--i,0) * 60ms)}
+.mo-split.mo-in .mo-wi{transform:none}
+
+/* 3. Photos: curtain wipe with a slow settle */
+.mo-img{clip-path:inset(0 0 100% 0);transform:scale(1.16);transition:clip-path 1.2s var(--mo-ease),transform 1.6s var(--mo-ease)}
+.mo-img.mo-in{clip-path:inset(0 0 0 0);transform:none}
+
+/* 4. Highlight marks draw themselves, badges pop */
+.mo-on .pg-reveal mark.hl,.mo-on .hl{background-size:0 .36em;transition:background-size .9s var(--mo-ease) .5s}
+.mo-on .is-visible mark.hl,.mo-on .is-visible .hl,.mo-on .mo-in mark.hl,.mo-on .mo-in .hl,.mo-on .hero-copy .hl{background-size:100% .36em}
+@keyframes mo-pop{0%{transform:scale(.4) rotate(-8deg);opacity:0}60%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:none;opacity:1}}
+.mo-on .hub-badge{opacity:0}
+.mo-on .is-visible .hub-badge{animation:mo-pop .9s var(--mo-ease) .35s both}
+
+/* 5. Parallax targets */
+.mo-par{will-change:translate}
+.pg-hero-dark>.bg img{transform:scale(1.12)}
+
+/* 6. Count-up numbers keep their width */
+.mo-count{font-variant-numeric:tabular-nums}
+
+@media(max-width:760px){
+  .motion-ready .motion-reveal{transform:translate3d(0,26px,0) scale(.98);transition-duration:.8s}
+  .motion-ready .pg-split>.pg-reveal:nth-child(odd),.motion-ready .pg-split>.pg-reveal:nth-child(even),.motion-ready .pg-faq>.pg-reveal:first-child{transform:translate3d(0,26px,0)}
+  .mo-img{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .mo-wi,.mo-img,.mo-on .hl,.mo-on .hub-badge{transition:none!important;animation:none!important;transform:none!important;clip-path:none!important;opacity:1!important}
+  .pg-hero-dark>.bg img{transform:none}
+}
