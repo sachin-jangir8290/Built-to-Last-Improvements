@@ -27,7 +27,13 @@
   // 2. photos -> curtain wipe
   var imgs = document.querySelectorAll('.pg-photo img.pg-main, .faq-photo img, .work-card img, .about-photo-wrap img, .comparison-pair img');
   var iio = inView(function (im) { im.classList.add('mo-in'); }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-  imgs.forEach(function (im) { if (im.closest('.pg-hero-dark')) return; im.classList.add('mo-img'); iio.observe(im); });
+  var pending = [];
+  imgs.forEach(function (im) { if (im.closest('.pg-hero-dark')) return; im.classList.add('mo-img'); pending.push(im); iio.observe(im); });
+  // safety net: never leave a photo hidden. Reveal anything that is on screen, and everything a few seconds after load.
+  var reveal = function (im) { im.classList.add('mo-in'); };
+  var sweep = function (all) { var vh = window.innerHeight; pending = pending.filter(function (im) { if (im.classList.contains('mo-in')) return false; var r = im.getBoundingClientRect(); if (all || (r.top < vh && r.bottom > 0)) { reveal(im); return false; } return true; }); };
+  window.addEventListener('scroll', function () { if (pending.length) sweep(false); }, { passive: true });
+  window.addEventListener('load', function () { setTimeout(function () { sweep(false); }, 600); setTimeout(function () { sweep(true); }, 7000); });
 
   // 3. count-up on whole numbers at the start of proof chips
   var cio = inView(function (el) {

@@ -15,9 +15,9 @@
 .mo-wi{display:inline-block;transform:translate3d(0,112%,0);transition:transform 1s var(--mo-ease);transition-delay:calc(var(--i,0) * 60ms)}
 .mo-split.mo-in .mo-wi{transform:none}
 
-/* 3. Photos: curtain wipe with a slow settle */
-.mo-img{clip-path:inset(0 0 100% 0);transform:scale(1.16);transition:clip-path 1.2s var(--mo-ease),transform 1.6s var(--mo-ease)}
-.mo-img.mo-in{clip-path:inset(0 0 0 0);transform:none}
+/* 3. Photos: soft zoom-and-fade settle (no clipping, so lazy-loaded images and the observers always see them) */
+.mo-img{opacity:0;transform:scale(1.14) translateY(14px);transition:opacity .9s ease,transform 1.5s var(--mo-ease)}
+.mo-img.mo-in{opacity:1;transform:none}
 
 /* 4. Highlight marks draw themselves, badges pop */
 .mo-on .pg-reveal mark.hl,.mo-on .hl{background-size:0 .36em;transition:background-size .9s var(--mo-ease) .5s}
@@ -36,7 +36,7 @@
 @media(max-width:760px){
   .motion-ready .motion-reveal{transform:translate3d(0,26px,0) scale(.98);transition-duration:.8s}
   .motion-ready .pg-split>.pg-reveal:nth-child(odd),.motion-ready .pg-split>.pg-reveal:nth-child(even),.motion-ready .pg-faq>.pg-reveal:first-child{transform:translate3d(0,26px,0)}
-  .mo-img{transform:scale(1.08)}
+  .mo-img{transform:scale(1.06) translateY(8px)}
 }
 @media(prefers-reduced-motion:reduce){
   .mo-wi,.mo-img,.mo-on .hl,.mo-on .hub-badge{transition:none!important;animation:none!important;transform:none!important;clip-path:none!important;opacity:1!important}
