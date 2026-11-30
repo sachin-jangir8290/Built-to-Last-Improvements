@@ -127,3 +127,14 @@ a:hover>.dd-pin,a:focus-visible>.dd-pin{animation:dd-bounce .6s var(--ease)}
 .footer-credit a{color:var(--lime);text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .3s ease,color .2s}
 .footer-credit a:hover,.footer-credit a:focus-visible{background-size:100% 1.5px;color:#fff}
 @media(max-width:760px){.footer-bottom{flex-direction:column;align-items:flex-start;gap:12px}}
+
+/* Review Widget form helper: captcha spacing and the "message sent" card inside our form */
+.contact-form [data-rw-captcha]{margin:4px 0 14px;min-height:0}
+.contact-form .rw-thanks{padding:34px 18px}
+.contact-form .rw-thanks-icon{background:#f0f2e8!important}
+.contact-form .rw-thanks-icon svg{stroke:#171717}
+.contact-form .rw-thanks-title{font-size:26px;letter-spacing:-.03em;font-weight:800}
+.contact-form .rw-thanks-text{font-size:15px;color:#555;opacity:1}
+.contact-form .rw-thanks-again{border:1.5px solid #171717;border-radius:999px;background:var(--lime);color:#111;padding:11px 20px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s ease}
+.contact-form .rw-thanks-again:hover{transform:translateY(-2px)}
+.contact-form .cf-status.rw-status--error{color:#b3261e}

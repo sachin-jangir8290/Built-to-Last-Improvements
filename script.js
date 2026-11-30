@@ -110,12 +110,10 @@ document.querySelectorAll('.faq-item').forEach((item) => {
       c.addEventListener('blur', () => { if (c.value.trim() !== '') paint(f, true); else f.classList.remove('is-valid'); });
     });
     progress();
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let first = null;
-      fields.forEach((f) => { paint(f, true); if (!first && !check(f)) first = f; });
-      progress();
-      if (first) { control(first).focus(); return; }
+    // The form posts to the Review Widget endpoint (its script sends it in the background). If that script is blocked or the send fails,
+    // fall back to the visitor's email app so no enquiry is lost.
+    const viaEndpoint = () => (form.hasAttribute('data-rw-form') || /\/api\/f(\/|$)/.test(form.getAttribute('action') || '')) && !!window.ReviewWidgetForms;
+    const openMail = () => {
       const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
       const subject = `Website inquiry: ${v('need')} in ${v('city')}`;
       const body = [`Name: ${v('name')}`, `Phone: ${v('phone')}`, `City: ${v('city')}`, `What do you need: ${v('need')}`, '', v('message')].concat(form.elements.sms_consent && form.elements.sms_consent.checked ? ['', 'SMS consent: Yes, I agree to receive SMS text messages.'] : []).join('\n');
@@ -123,6 +121,16 @@ document.querySelectorAll('.faq-item').forEach((item) => {
       if (label) label.textContent = 'Opening your email app…';
       window.location.href = `mailto:BTLimprovements@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setTimeout(() => { form.classList.remove('is-sent'); if (label) label.textContent = 'Send it to Ryan'; }, 6000);
+    };
+    form.addEventListener('rw:error', () => { status.textContent = 'We could not send that just now, so your email app will open instead.'; setTimeout(openMail, 900); });
+    form.addEventListener('submit', (e) => {
+      let first = null;
+      fields.forEach((f) => { paint(f, true); if (!first && !check(f)) first = f; });
+      progress();
+      if (first) { e.preventDefault(); e.stopImmediatePropagation(); control(first).focus(); return; }
+      if (viaEndpoint()) return; // valid: the Review Widget script takes it from here
+      e.preventDefault();
+      openMail();
     });
   }
 })();
