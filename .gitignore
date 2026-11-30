@@ -1,0 +1,8 @@
+# local working files, not part of the site
+_backup-*/
+learning.md
+mockup/
+*.bak
+Thumbs.db
+.DS_Store
+.claude/
