@@ -118,7 +118,7 @@ document.querySelectorAll('.faq-item').forEach((item) => {
       if (first) { control(first).focus(); return; }
       const v = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
       const subject = `Website inquiry: ${v('need')} in ${v('city')}`;
-      const body = [`Name: ${v('name')}`, `Phone: ${v('phone')}`, `City: ${v('city')}`, `What do you need: ${v('need')}`, '', v('message')].join('\n');
+      const body = [`Name: ${v('name')}`, `Phone: ${v('phone')}`, `City: ${v('city')}`, `What do you need: ${v('need')}`, '', v('message')].concat(form.elements.sms_consent && form.elements.sms_consent.checked ? ['', 'SMS consent: Yes, I agree to receive SMS text messages.'] : []).join('\n');
       form.classList.add('is-sent');
       if (label) label.textContent = 'Opening your email app…';
       window.location.href = `mailto:BTLimprovements@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

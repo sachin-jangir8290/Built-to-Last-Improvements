@@ -492,3 +492,50 @@ html.motion-ready .pg-proc .pg-steps li.is-visible:not(:last-child)::after{trans
 @media(max-width:900px){.pg-split.has-photo{align-items:start}.pg-split.has-photo .pg-photo{max-width:none;margin-top:20px}.pg-split.has-photo .pg-photo img.pg-main{height:auto;aspect-ratio:4/3;max-height:320px}}
 .pg-split.has-photo .pg-photo img.pg-main{aspect-ratio:16/10;max-height:300px}
 .pg-split.has-photo .pg-photo{max-width:500px}
+
+/* Hub pages (Services, Service Areas) */
+.hub-head{max-width:760px;margin:0 0 6px}
+.hub-head .pg-h2{margin-bottom:12px}
+.hub-tiles li{min-height:290px;padding:96px 24px 72px;justify-content:flex-start}
+.hub-tiles .hub-name{position:static;margin:0 0 10px;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.025em}
+.hub-tiles .hub-name a{color:inherit;text-decoration:none}
+.hub-tiles .hub-name a::after{content:'';position:absolute;inset:0;border-radius:24px}
+.hub-tiles .hub-name a:focus-visible{outline:none}
+.hub-tiles .hub-name a:focus-visible::after{outline:3px solid #9dbb00;outline-offset:-3px}
+.hub-tiles p{font-size:14.5px;font-weight:500;line-height:1.55;letter-spacing:0;color:#3b3b3b}
+.hub-go{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;background:#f0f2e8;display:grid;place-items:center;font-style:normal;font-weight:800;transition:background .25s,transform .35s var(--ease)}
+.hub-tiles li:hover .hub-go,.hub-tiles li:focus-within .hub-go{background:var(--lime);transform:translateX(4px)}
+.hub-tag{position:absolute;right:18px;top:22px;font:500 11px/1 'Roboto Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);border:1.5px solid #111;border-radius:999px;padding:7px 12px;z-index:1}
+.hub-band .pg-photo{position:relative}
+.hub-badge{position:absolute;left:-14px;bottom:26px;background:var(--lime);color:#111;border:2px solid #111;border-radius:20px;padding:14px 22px 16px;display:flex;flex-direction:column;line-height:1;box-shadow:0 18px 34px -16px rgba(0,0,0,.6)}
+.hub-badge strong{font-size:56px;font-weight:800;letter-spacing:-.05em}
+.hub-badge span{font:500 12px/1.2 'Roboto Mono',monospace;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.pill-lime{background:var(--lime);color:#111}
+.pill-lime:hover{background:#fff;color:#111}
+@media(max-width:700px){.hub-tiles li{min-height:230px;padding-top:88px}.hub-badge{left:10px;bottom:14px}.hub-badge strong{font-size:44px}}
+
+/* Our Work, Contact, legal pages */
+.pg-steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.pg-steps.s3{grid-template-columns:1fr}}
+.pg-work .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.pg-work .work-grid{grid-template-columns:1fr}}
+.pg-work .work-card{display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pg-work .work-card:hover{transform:translateY(-6px);box-shadow:0 26px 40px -28px rgba(17,17,17,.45)}
+.pg-work .work-card.no-img{border-left:6px solid var(--lime);justify-content:center;min-height:150px}
+.pg-work .comparison-pair.one{grid-template-columns:1fr}
+.pg-work .comparison-pair.one figure{aspect-ratio:2.3 / 1}
+.pg-work .work-card-copy{flex:1;align-items:flex-start}
+.pg-legal .pg-p{max-width:760px}
+.pg-legal .pg-checks{margin:12px 0 18px}
+.pg-work .work-grid{align-items:start}
+.pg-work .work-grid{display:block;column-count:2;column-gap:22px}
+.pg-work .work-card{break-inside:avoid;margin:0 0 22px;display:flex}
+@media(max-width:760px){.pg-work .work-grid{column-count:1}}
+
+/* step icons on light step cards (Contact, Services hub) */
+.pg-steps .st-ic{position:absolute;top:24px;right:20px;width:28px;height:28px;fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.pg-steps li:last-child .st-ic{stroke:var(--lime)}
+
+/* Contact page: photo under the form intro */
+.ct-photo{margin:26px 0 0;border:1.5px solid #111;border-radius:24px;overflow:hidden;background:#e9e9e4;max-width:520px}
+.ct-photo img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center 35%}

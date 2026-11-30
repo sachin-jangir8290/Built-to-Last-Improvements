@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../assets/nav.css" />
   <link rel="stylesheet" href="pages.css" />
   <link rel="stylesheet" href="../assets/map/btlmap.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does water pool in my yard after it rains?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one of three things: the ground slopes toward the problem rather than away from it, the soil is clay and will not absorb at the rate water arrives, or roof runoff is being dumped somewhere it should not be. Often all three at once. Which one it is decides whether the fix is regrading, a French drain or simply piping the downspouts properly."}}, {"@type": "Question", "name": "What is the difference between a French drain and a catch basin?", "acceptedAnswer": {"@type": "Answer", "text": "A French drain collects water out of the soil along its whole length, so it suits ground that stays saturated. A catch basin takes surface water from one defined low point. Yards with both problems get both, tied into the same discharge line."}}, {"@type": "Question", "name": "Is water near my foundation actually a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Standing water against a foundation is one of those issues that costs very little to prevent and a great deal to repair. If water reaches the house in a normal storm, that is worth dealing with before anything cosmetic in the yard."}}, {"@type": "Question", "name": "Do I need a permit for drainage work?", "acceptedAnswer": {"@type": "Answer", "text": "Residential yard drainage generally does not require one. Work that changes site grading significantly, or that discharges somewhere it should not, can do. Ryan checks the discharge point situation on the walkthrough, because that is the part that occasionally causes trouble."}}, {"@type": "Question", "name": "Where does the water actually go?", "acceptedAnswer": {"@type": "Answer", "text": "To a legal discharge point, which depends on the property. Usually the street via a curb drain, sometimes a lower part of the lot, sometimes a dry well where soil and space allow. What it does not do is route onto the neighbour's land, which is both a bad idea and a dispute waiting to happen."}}, {"@type": "Question", "name": "Can drainage be installed under an existing patio or lawn?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Channel drains can be cut into existing hardscape, and French drains can be trenched through a lawn and the surface restored. It costs more than doing it before the patio went down, which is the argument for sorting drainage first on any new project."}}, {"@type": "Question", "name": "How long does drainage work take?", "acceptedAnswer": {"@type": "Answer", "text": "Most residential drainage jobs run two to five days depending on trench length, soil and how much hardscape has to be cut and reinstated."}}]}</script>
@@ -21,17 +22,13 @@
 <body class="pg">
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
-      <a class="brand" href="../index.html" aria-label="Built to Last Improvements home">
-        <img class="brand-logo" src="../assets/logo.webp" width="363" height="360" alt="" decoding="async" fetchpriority="high" />
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="../index.html#services">Services</a><a href="about.html">About</a><a href="../index.html#work">Our Work</a><a href="../index.html#contact">Contact</a>
-      </nav>
+      <a class="brand" href="../index.html" aria-label="Built to Last Improvements home"><img class="brand-logo" src="../assets/logo.webp" width="363" height="360" alt="" decoding="async" fetchpriority="high" /></a>
+      <nav class="desktop-nav" aria-label="Main navigation"><div class="nav-item has-dd is-current"><button type="button" class="dd-toggle" aria-expanded="false" aria-controls="dd-services">Services<svg class="dd-chev" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-panel dd-services" id="dd-services" role="group" aria-label="Services"><div class="dd-col"><p class="dd-h">Build it</p><ul><li><a href="backyard-renovations.html">Complete backyard renovations</a></li><li><a href="hardscape-patios.html">Hardscape and patios</a></li><li><a href="pathways-walkways.html">Pathways and walkways</a></li><li><a href="pergolas.html">Pergolas</a></li><li><a href="decks.html">Decks</a></li><li><a href="fences-gates.html">Fence and gate installation</a></li><li><a href="fence-repair-staining.html">Fence repair, cleaning and staining</a></li></ul></div><div class="dd-col"><p class="dd-h">Hold it and drain it</p><ul><li><a href="retaining-walls.html">Retaining wall installation</a></li><li><a href="hillside-stabilization.html">Hillside stabilization</a></li><li><a href="drainage.html" aria-current="page">Drainage solutions</a></li></ul></div><div class="dd-col"><p class="dd-h">Grow it</p><ul><li><a href="landscape-installation.html">Landscape installation</a></li><li><a href="sod-lawn-installation.html">Sod and lawn installation</a></li><li><a href="irrigation-systems.html">Irrigation systems</a></li><li><a href="sprinkler-repair.html">Sprinkler and irrigation repair</a></li></ul></div><div class="dd-col"><p class="dd-h">Finish it</p><ul><li><a href="exterior-painting.html">Exterior painting</a></li><li><a href="interior-painting.html">Interior painting</a></li><li><a href="power-washing.html">House and power washing</a></li></ul></div><div class="dd-foot"><a href="services.html" class="dd-all">View all 17 services <span class="dd-arrow" aria-hidden="true">→</span></a></div></div></div><div class="nav-item has-dd"><button type="button" class="dd-toggle" aria-expanded="false" aria-controls="dd-areas">Service Areas<svg class="dd-chev" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dd-panel dd-areas" id="dd-areas" role="group" aria-label="Service areas"><div class="dd-col"><p class="dd-h">Cities we serve</p><ul><li><a href="altadena.html">Altadena</a></li><li><a href="pasadena.html">Pasadena</a></li><li><a href="south-pasadena.html">South Pasadena</a></li><li><a href="la-canada-flintridge.html">La Cañada Flintridge</a></li><li><a href="la-crescenta.html">La Crescenta</a></li><li><a href="san-marino.html">San Marino</a></li><li><a href="sierra-madre.html">Sierra Madre</a></li><li><a href="arcadia.html">Arcadia</a></li><li><a href="monrovia.html">Monrovia</a></li><li><a href="duarte.html">Duarte</a></li><li><a href="glendale.html">Glendale</a></li><li><a href="eagle-rock.html">Eagle Rock</a></li><li><a href="highland-park.html">Highland Park</a></li><li><a href="monterey-park.html">Monterey Park</a></li><li><a href="el-monte.html">El Monte</a></li></ul></div><div class="dd-foot"><a href="service-areas.html" class="dd-all">View all service areas <span class="dd-arrow" aria-hidden="true">→</span></a></div></div></div><a href="about.html">About</a><a href="our-work.html">Our Work</a><a href="contact.html">Contact</a></nav>
       <div class="header-actions">
         <a class="pill pill-dark header-cta" href="tel:+13233027927">Contact Ryan Today</a>
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button>
       </div>
-      <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><a href="../index.html#services">Services</a><a href="about.html">About</a><a href="../index.html#work">Our Work</a><a href="../index.html#areas">Service Areas</a><a href="../index.html#faqs">FAQs</a><a href="../index.html#contact">Contact</a></nav>
+      <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation"><div class="m-acc is-current"><button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-services">Services<svg class="dd-chev" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="m-panel" id="m-services"><div class="m-inner"><p class="dd-h">Build it</p><a href="backyard-renovations.html">Complete backyard renovations</a><a href="hardscape-patios.html">Hardscape and patios</a><a href="pathways-walkways.html">Pathways and walkways</a><a href="pergolas.html">Pergolas</a><a href="decks.html">Decks</a><a href="fences-gates.html">Fence and gate installation</a><a href="fence-repair-staining.html">Fence repair, cleaning and staining</a><p class="dd-h">Hold it and drain it</p><a href="retaining-walls.html">Retaining wall installation</a><a href="hillside-stabilization.html">Hillside stabilization</a><a href="drainage.html" aria-current="page">Drainage solutions</a><p class="dd-h">Grow it</p><a href="landscape-installation.html">Landscape installation</a><a href="sod-lawn-installation.html">Sod and lawn installation</a><a href="irrigation-systems.html">Irrigation systems</a><a href="sprinkler-repair.html">Sprinkler and irrigation repair</a><p class="dd-h">Finish it</p><a href="exterior-painting.html">Exterior painting</a><a href="interior-painting.html">Interior painting</a><a href="power-washing.html">House and power washing</a><a href="services.html" class="dd-all">View all 17 services <span class="dd-arrow" aria-hidden="true">→</span></a></div></div></div><div class="m-acc"><button type="button" class="m-toggle" aria-expanded="false" aria-controls="m-areas">Service Areas<svg class="dd-chev" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="m-panel" id="m-areas"><div class="m-inner"><a href="altadena.html">Altadena</a><a href="pasadena.html">Pasadena</a><a href="south-pasadena.html">South Pasadena</a><a href="la-canada-flintridge.html">La Cañada Flintridge</a><a href="la-crescenta.html">La Crescenta</a><a href="san-marino.html">San Marino</a><a href="sierra-madre.html">Sierra Madre</a><a href="arcadia.html">Arcadia</a><a href="monrovia.html">Monrovia</a><a href="duarte.html">Duarte</a><a href="glendale.html">Glendale</a><a href="eagle-rock.html">Eagle Rock</a><a href="highland-park.html">Highland Park</a><a href="monterey-park.html">Monterey Park</a><a href="el-monte.html">El Monte</a><a href="service-areas.html" class="dd-all">View all service areas <span class="dd-arrow" aria-hidden="true">→</span></a></div></div></div><a href="about.html">About</a><a href="our-work.html">Our Work</a><a href="contact.html">Contact</a></nav>
     </header>
   <main id="top">
     <section class="pg-hero" aria-labelledby="pg-title">
@@ -39,7 +36,7 @@
         <p class="pg-badge pg-reveal">Insured contractor</p>
         <h1 id="pg-title" class="pg-reveal">Yard and foundation drainage in <mark class="hl">Altadena</mark></h1>
         <p class="pg-sub pg-reveal">French drains, NDS catch basins and channel drains that carry water away from the house instead of letting it sit against it. Installed by Ryan across Altadena and the San Gabriel Valley.</p>
-        <div class="pg-btns pg-reveal"><a class="pill pill-dark" href="../index.html#contact">Talk to Ryan</a><a class="pill pill-outline" href="../index.html#work">See recent work</a></div>
+        <div class="pg-btns pg-reveal"><a class="pill pill-dark" href="contact.html">Talk to Ryan</a><a class="pill pill-outline" href="our-work.html">See recent work</a></div>
       </div>
       <div class="pg-photo pg-reveal">
         <img class="pg-main" src="../assets/before-graded-yard-mountain-view.webp" alt="NDS catch basin set in gravel at the end of a new drain line" width="1000" height="750" fetchpriority="high" decoding="async" />
@@ -161,7 +158,7 @@
       <div class="pg-sec">
         <h2 class="pg-h2 pg-reveal" id="cta-title">Somewhere in the yard that never dries out?</h2>
         <p class="pg-p pg-reveal">Photos taken during or just after a storm are the single most useful thing you can send Ryan. They show where the water actually goes, which is rarely where people assume.</p>
-        <div class="pg-btns pg-reveal"><a class="pill pill-dark" href="../index.html#contact">Talk to Ryan</a><a class="pill pill-outline" href="tel:+13233027927">Call (323) 302-7927</a></div>
+        <div class="pg-btns pg-reveal"><a class="pill pill-dark" href="contact.html">Talk to Ryan</a><a class="pill pill-outline" href="tel:+13233027927">Call (323) 302-7927</a></div>
       </div><img class="pg-cut " src="../assets/cutouts/agave-bed.webp" width="620" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </section>
     <section class="pg-sec pg-areas" aria-label="Service area">
@@ -224,19 +221,19 @@
           <h2>Service areas <span aria-hidden="true">→</span></h2>
           <ul class="footer-link-grid">
             <li><a href="altadena.html">Altadena</a></li>
-            <li><a href="https://www.btlimprovements.com/la-canada-flintridge/">La Cañada Flintridge</a></li>
-            <li><a href="https://www.btlimprovements.com/san-marino/">San Marino</a></li>
-            <li><a href="https://www.btlimprovements.com/sierra-madre/">Sierra Madre</a></li>
-            <li><a href="https://www.btlimprovements.com/pasadena/">Pasadena</a></li>
-            <li><a href="https://www.btlimprovements.com/south-pasadena/">South Pasadena</a></li>
-            <li><a href="https://www.btlimprovements.com/arcadia/">Arcadia</a></li>
-            <li><a href="https://www.btlimprovements.com/monrovia/">Monrovia</a></li>
-            <li><a href="https://www.btlimprovements.com/glendale/">Glendale</a></li>
-            <li><a href="https://www.btlimprovements.com/duarte/">Duarte</a></li>
-            <li><a href="https://www.btlimprovements.com/eagle-rock/">Eagle Rock</a></li>
-            <li><a href="https://www.btlimprovements.com/highland-park/">Highland Park</a></li>
-            <li><a href="https://www.btlimprovements.com/monterey-park/">Monterey Park</a></li>
-            <li><a href="https://www.btlimprovements.com/el-monte/">El Monte</a></li>
+            <li><a href="la-canada-flintridge.html">La Cañada Flintridge</a></li>
+            <li><a href="san-marino.html">San Marino</a></li>
+            <li><a href="sierra-madre.html">Sierra Madre</a></li>
+            <li><a href="pasadena.html">Pasadena</a></li>
+            <li><a href="south-pasadena.html">South Pasadena</a></li>
+            <li><a href="arcadia.html">Arcadia</a></li>
+            <li><a href="monrovia.html">Monrovia</a></li>
+            <li><a href="glendale.html">Glendale</a></li>
+            <li><a href="duarte.html">Duarte</a></li>
+            <li><a href="eagle-rock.html">Eagle Rock</a></li>
+            <li><a href="highland-park.html">Highland Park</a></li>
+            <li><a href="monterey-park.html">Monterey Park</a></li>
+            <li><a href="el-monte.html">El Monte</a></li>
           </ul>
         </section>
         <section class="footer-column footer-contact-column">
@@ -249,14 +246,15 @@
           <h3>Hours</h3>
           <p class="footer-hours">Mon to Fri: 8am to 6pm<br />Sat: 8am to 2pm<br />Sun: closed</p>
           <h3>Company</h3>
-          <ul class="footer-company-links"><li><a href="about.html">About</a></li><li><a href="https://www.btlimprovements.com/our-work/">Our Work</a></li><li><a href="https://www.btlimprovements.com/contact/">Contact</a></li><li><a href="https://www.btlimprovements.com/blog/">Blog</a></li></ul>
+          <ul class="footer-company-links"><li><a href="about.html">About</a></li><li><a href="our-work.html">Our Work</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://www.btlimprovements.com/blog/">Blog</a></li></ul>
         </section>
       </div>
-      <div class="footer-bottom"><span>© 2026 Built to Last Improvements. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+      <div class="footer-bottom"><span>© 2026 Built to Last Improvements. All rights reserved.</span><span class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a></span><a href="#top">Back to top ↑</a></div>
     </footer>
   <script src="../script.js"></script>
   <script src="pages.js"></script>
   <script src="../assets/map/btlmap-data-15.js" defer></script>
   <script src="../assets/map/btlmap.js" defer></script>
+  <script src="../assets/nav.js"></script>
 </body>
 </html>
