@@ -81,8 +81,8 @@ a:hover>.dd-pin,a:focus-visible>.dd-pin{animation:dd-bounce .6s var(--ease)}
 
 /* mobile accordion inside the existing menu */
 @media(max-width:760px){
- .mobile-nav.open{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
- .site-header.is-scrolled .mobile-nav.open{max-height:calc(100dvh - 62px)}
+ .mobile-nav.open{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
+ .site-header.is-scrolled .mobile-nav.open{max-height:calc(100dvh - 70px)}
  .m-toggle{appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid rgba(17,17,17,.08);background:transparent;font:inherit;font-size:14px;font-weight:600;color:#171717;padding:14px 4px;cursor:pointer;text-align:left;transition:color .2s ease}
  .m-toggle:hover,.m-acc.open .m-toggle{color:#708600}
  .m-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}

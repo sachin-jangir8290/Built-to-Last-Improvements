@@ -397,11 +397,11 @@ document.querySelectorAll('.faq-item').forEach((item) => {
   };
   const layout = (W, H) => {
     const sc = scaleOf(W, H);
-    yds.forEach((r) => { r.setAttribute('width', W); r.setAttribute('height', H); });
-    if (eave2) eave2.setAttribute('height', H);
+    yds.forEach((r) => { r.setAttribute('width', Math.max(0, W)); r.setAttribute('height', Math.max(0, H)); });
+    if (eave2) eave2.setAttribute('height', Math.max(0, H));
     roofs.concat(eave ? [eave] : []).forEach((r) => { r.setAttribute('y', Y0 - 900); r.setAttribute('height', H + 1800); });
     if (land) land.setAttribute('y', Y0 + H / 2 - 26);
-    lsEls.forEach((l) => { l.setAttribute('width', W - 24); l.setAttribute('height', H - 24); });
+    lsEls.forEach((l) => { l.setAttribute('width', Math.max(0, W - 24)); l.setAttribute('height', Math.max(0, H - 24)); });
     $$('.feat[data-f]').forEach((g) => {
       const f = g.dataset.f; if (!GROUP[f]) return;
       const p = posPx(GROUP[f], W, H, sc);
