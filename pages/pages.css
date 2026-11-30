@@ -544,3 +544,6 @@ html.motion-ready .pg-proc .pg-steps li.is-visible:not(:last-child)::after{trans
 .pg-card p a{color:#111;font-weight:700;text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/100% 3px no-repeat;padding-bottom:2px;transition:background-size .25s ease,color .2s}
 .pg-card p a:hover,.pg-card p a:focus-visible{background-size:100% 100%;color:#111}
 .pg-card p a:focus-visible{outline:2px solid #9dbb00;outline-offset:3px;border-radius:3px}
+
+/* extra gap between the framed FAQ photo and the first question when they stack */
+@media(max-width:1000px){.pg-faq{gap:56px}.faq-photo{margin-bottom:8px}}

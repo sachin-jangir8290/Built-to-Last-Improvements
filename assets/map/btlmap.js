@@ -91,10 +91,13 @@
     function bounds() { var b = new maplibregl.LngLatBounds(); all.forEach(function (c) { b.extend([c.lng, c.lat]); }); return b; }
     function pad() { var w = stage.clientWidth; return w < 520 ? { top: 70, bottom: 40, left: 34, right: 54 } : w >= 1000 ? { top: 70, bottom: 56, left: 180, right: 180 } : { top: 70, bottom: 52, left: 72, right: 96 }; }
 
-    var map = new maplibregl.Map({
-      container: root.querySelector('.btlmap__map'), style: STYLE_URL, bounds: bounds(), fitBoundsOptions: { padding: pad() },
-      attributionControl: false, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, maxZoom: 13, minZoom: 6
-    });
+    var map;
+    try {
+      map = new maplibregl.Map({
+        container: root.querySelector('.btlmap__map'), style: STYLE_URL, bounds: bounds(), fitBoundsOptions: { padding: pad() },
+        attributionControl: false, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, maxZoom: 13, minZoom: 6
+      });
+    } catch (err) { root.classList.add('is-offline'); return; } // no WebGL: the city list above the map still works
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
@@ -217,8 +220,10 @@
       if (mapReady) map.setPaintProperty('btl-routes', 'line-opacity', on ? ['case', ['==', ['get', 'name'], c.name], 0.95, 0.14] : 0.4);
     }
     function drive(t) {
+      // The map (and its markers) only exist once it has loaded; if WebGL is unavailable it never does, so do nothing.
+      if (!mapReady || !vanMarker || !t._el) return;
       cancelAnimationFrame(raf); clearTimeout(leaveTimer);
-      if (current && current !== t) { mark(current, false); current._el.classList.remove('is-arrived'); }
+      if (current && current !== t) { mark(current, false); if (current._el) current._el.classList.remove('is-arrived'); }
       current = t; mark(t, true);
       var r = t.route, km = r.len / 1000, dur = reduce ? 0 : Math.max(900, Math.min(2800, 650 + Math.sqrt(km) * 250));
       van.classList.add('is-on'); van.classList.remove('is-arrived');
@@ -237,7 +242,7 @@
     function park() {
       cancelAnimationFrame(raf);
       van.classList.remove('is-on', 'is-arrived');
-      if (current) { mark(current, false); current._el.classList.remove('is-arrived'); current = null; }
+      if (current) { mark(current, false); if (current._el) current._el.classList.remove('is-arrived'); current = null; }
       if (mapReady) setTrail(null, false);
     }
     var holdUntil = 0;
@@ -365,14 +370,16 @@
       themeBasemap();
       setTimeout(function () { var a = root.querySelector('.maplibregl-ctrl-attrib'); if (a) a.classList.remove('maplibregl-compact-show'); }, 400);
       addLayers(); addMarkers(); initPopups(); mapReady = true;
-      root.classList.add('is-live');
+      root.classList.remove('is-offline'); root.classList.add('is-live');
       declutter();
-      all.forEach(function (c) { setTimeout(function () { c._el.classList.add('is-shown'); }, reduce ? 0 : 500 + all.indexOf(c) * 110); });
+      all.forEach(function (c) { setTimeout(function () { if (c._el) c._el.classList.add('is-shown'); }, reduce ? 0 : 500 + all.indexOf(c) * 110); });
       if (!reduce) tourTimer = setTimeout(tour, 2600);
     });
     map.on('move', queueDeclutter);
     map.on('resize', function () { all.forEach(function (c) { c._w = 0; }); queueDeclutter(); });
     map.on('error', function (e) { if (!mapReady) root.classList.add('is-offline'); });
+    // If the basemap never finishes loading (blocked network, no WebGL), show the "map could not load" note instead of an empty box.
+    setTimeout(function () { if (!mapReady) root.classList.add('is-offline'); }, 12000);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { all.forEach(function (c) { c._w = 0; }); queueDeclutter(); });
     var lastW = root.clientWidth;
     window.addEventListener('resize', function () { if (Math.abs(root.clientWidth - lastW) < 80) return; lastW = root.clientWidth; map.fitBounds(bounds(), { padding: pad(), duration: 0 }); });
