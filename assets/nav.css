@@ -119,3 +119,11 @@ a:hover>.dd-pin,a:focus-visible>.dd-pin{animation:dd-bounce .6s var(--ease)}
 .contact-form .cf-sms a{color:#111;font-weight:600}
 .contact-form .cf-sms input{position:static;opacity:1;appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;padding:0;border:0;background:none}
 .dd-cities small{white-space:nowrap;font-size:8.5px;padding:3px 6px}.dd-cities li:first-child a{padding-right:8px}
+
+/* footer credit */
+.footer-bottom{align-items:center}
+.footer-credit{display:inline-flex;align-items:center;gap:7px;font:500 11px/1 'Roboto Mono',monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.footer-credit::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
+.footer-credit a{color:var(--lime);text-decoration:none;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .3s ease,color .2s}
+.footer-credit a:hover,.footer-credit a:focus-visible{background-size:100% 1.5px;color:#fff}
+@media(max-width:760px){.footer-bottom{flex-direction:column;align-items:flex-start;gap:12px}}
